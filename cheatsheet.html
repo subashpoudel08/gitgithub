@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Cheat Sheet - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745',
+                        accent: '#f6f8fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            body { background: white !important; }
+            .bg-gray-50 { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-primary hover:text-primary-dark">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Git Cheat Sheet</h1>
+                        <p class="text-gray-600">Printable reference for common Git commands</p>
+                    </div>
+                </div>
+                <button onclick="window.print()" class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                    🖨️ Print
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Title for Print -->
+        <div class="text-center mb-8 print-only" style="display: none;">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Git & GitHub Cheat Sheet</h1>
+            <p class="text-gray-600">Essential commands for version control mastery</p>
+            <p class="text-sm text-gray-500 mt-2">Generated on: <span id="print-date"></span></p>
+        </div>
+
+        <!-- Getting Started -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">🚀 Getting Started</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Initial Setup</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Configure user</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git config --global user.name "Your Name"</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Configure email</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git config --global user.email "email@example.com"</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Initialize repository</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git init</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Clone repository</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git clone repository-url</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Basic Workflow</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Check status</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git status</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Add files</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git add filename</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Add all files</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git add .</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Commit changes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git commit -m "message"</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Working with Branches -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">🌿 Working with Branches</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Branch Management</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">List branches</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git branch</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Create branch</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git branch branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Switch branch</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git checkout branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Create & switch</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git checkout -b branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Delete branch</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git branch -d branch-name</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Merging</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Merge branch</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git merge branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Abort merge</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git merge --abort</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">View merge conflicts</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git status</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Remote Operations -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">🌐 Remote Operations</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Remote Management</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Add remote</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git remote add origin url</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">List remotes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git remote -v</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Remove remote</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git remote remove origin</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Push & Pull</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Push to remote</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git push origin branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Pull from remote</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git pull origin branch-name</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Fetch changes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git fetch origin</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewing History -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">📜 Viewing History</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Log & History</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">View commit history</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git log</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">One-line log</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git log --oneline</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Graph view</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git log --graph</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Show changes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git show commit-hash</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Comparing Changes</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Show differences</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git diff</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Staged changes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git diff --staged</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Between commits</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git diff commit1..commit2</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Between branches</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git diff branch1..branch2</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Undoing Changes -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">↩️ Undoing Changes</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Before Committing</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Unstage file</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git reset HEAD filename</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Discard changes</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git checkout -- filename</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Discard all</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git reset --hard HEAD</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">After Committing</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Revert commit</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git revert commit-hash</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Reset to commit</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git reset --hard commit-hash</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Amend last commit</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git commit --amend</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tags & Releases -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">🏷️ Tags & Releases</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Tag Management</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Create tag</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git tag v1.0.0</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Annotated tag</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git tag -a v1.0.0 -m "message"</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">List tags</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git tag</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Push tags</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git push --tags</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Working with Tags</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Checkout tag</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git checkout v1.0.0</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Delete tag</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git tag -d v1.0.0</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Show tag info</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git show v1.0.0</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Useful Aliases -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">⚡ Useful Aliases</h2>
+            <p class="text-gray-600 mb-4">Add these to your ~/.gitconfig file for faster workflow:</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Common Aliases</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Status shortcut</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git st</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Add all shortcut</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git aa</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Commit shortcut</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git cm</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Checkout shortcut</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git co</code>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Advanced Aliases</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Pretty log</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git lg</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Unstage all</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git unstage</code>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">Last commit</span>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-sm">git last</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-blue-900 mb-4">🎯 Quick Reference</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div>
+                    <h3 class="font-semibold text-blue-800 mb-2">Daily Workflow</h3>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. git status</li>
+                        <li>2. git add .</li>
+                        <li>3. git commit -m "message"</li>
+                        <li>4. git push</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-800 mb-2">New Feature</h3>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. git checkout -b feature-name</li>
+                        <li>2. Make changes</li>
+                        <li>3. git add . && git commit</li>
+                        <li>4. git push -u origin feature-name</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-blue-800 mb-2">Emergency Fix</h3>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. git checkout -b hotfix</li>
+                        <li>2. Fix the issue</li>
+                        <li>3. git add . && git commit</li>
+                        <li>4. git checkout main && git merge hotfix</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-gray-500 text-sm no-print">
+            <p>This cheat sheet is part of the Git & GitHub Mastery learning experience.</p>
+            <p>For more detailed explanations and interactive exercises, visit the full course.</p>
+        </div>
+    </main>
+
+    <script>
+        // Set print date
+        document.getElementById('print-date').textContent = new Date().toLocaleDateString();
+        
+        // Show print-only elements when printing
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.print-only').forEach(el => {
+                el.style.display = 'block';
+            });
+        });
+        
+        window.addEventListener('afterprint', function() {
+            document.querySelectorAll('.print-only').forEach(el => {
+                el.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

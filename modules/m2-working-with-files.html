@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Working with Files & History - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <h1 class="text-xl font-semibold text-gray-900">Module 2: Working with Files & History</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Progress: <span id="module-progress">0%</span></span>
+                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Module Overview -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">What You'll Learn</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Add, edit, and track files
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            View commit history
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Undo changes safely
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Compare file changes
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Estimate</h3>
+                    <p class="text-gray-600 mb-4">35-50 minutes</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Prerequisites</h3>
+                    <p class="text-gray-600">Module 1: Git Basics</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content will be added in next edit -->
+        <div id="main-content">
+            <!-- File Operations section will be added -->
+        </div>
+
+        <!-- File Operations -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">File Operations</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Adding Files</h3>
+                <p class="text-gray-600 mb-4">Track new files in your repository:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git add filename.txt</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git add filename.txt">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Add a specific file to staging area</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git add .</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git add .">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Add all modified files to staging area</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Editing Files</h3>
+                <p class="text-gray-600 mb-4">Make changes to your files and track them:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git status</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git status">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Check which files have been modified</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Removing Files</h3>
+                <p class="text-gray-600 mb-4">Remove files from tracking:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git rm filename.txt</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git rm filename.txt">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Remove file from repository and staging area</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewing History -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Viewing History</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Commit History</h3>
+                <p class="text-gray-600 mb-4">Explore your repository's commit history:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git log</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git log">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">View detailed commit history</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git log --oneline</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git log --oneline">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">View compact commit history</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">File History</h3>
+                <p class="text-gray-600 mb-4">Track changes to specific files:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git log --follow filename.txt</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git log --follow filename.txt">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">View history of a specific file (including renames)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Undoing Changes -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Undoing Changes</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Unstaging Changes</h3>
+                <p class="text-gray-600 mb-4">Remove files from staging area:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git reset HEAD filename.txt</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git reset HEAD filename.txt">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Unstage a specific file</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Discarding Working Directory Changes</h3>
+                <p class="text-gray-600 mb-4">⚠️ <strong>Warning:</strong> This permanently discards changes!</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git checkout -- filename.txt</code>
+                        <button class="command-btn bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700 transition-colors" data-command="git checkout -- filename.txt">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Discard changes to a specific file</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Reverting Commits</h3>
+                <p class="text-gray-600 mb-4">Create a new commit that undoes previous changes:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git revert HEAD</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git revert HEAD">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Revert the last commit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparing Changes -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Comparing Changes</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Working Directory vs Staging</h3>
+                <p class="text-gray-600 mb-4">See what changes are not yet staged:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git diff</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git diff">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Show unstaged changes</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Staging vs Last Commit</h3>
+                <p class="text-gray-600 mb-4">See what changes are staged for commit:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git diff --staged</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git diff --staged">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Show staged changes</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Comparing Commits</h3>
+                <p class="text-gray-600 mb-4">Compare changes between different commits:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git diff HEAD~1 HEAD</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git diff HEAD~1 HEAD">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Compare current commit with previous commit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Quiz -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Quiz</h2>
+            <p class="text-gray-600 mb-6">Test your understanding of file operations and history:</p>
+            
+            <div class="space-y-6">
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">1. What command shows the difference between working directory and staging area?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="a" class="mr-2">
+                            <span>a) git diff --staged</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="b" class="mr-2">
+                            <span>b) git diff</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="c" class="mr-2">
+                            <span>c) git status</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="d" class="mr-2">
+                            <span>d) git show</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">2. How do you safely discard changes to a file in the working directory?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="a" class="mr-2">
+                            <span>a) git reset --hard HEAD</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="b" class="mr-2">
+                            <span>b) git checkout -- filename</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="c" class="mr-2">
+                            <span>c) git revert filename</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="d" class="mr-2">
+                            <span>d) git delete filename</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">3. What does git log --oneline do?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="a" class="mr-2">
+                            <span>a) Shows only the latest commit</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="b" class="mr-2">
+                            <span>b) Shows commits in a compact format</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="c" class="mr-2">
+                            <span>c) Shows commits in chronological order</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="d" class="mr-2">
+                            <span>d) Shows commits with file changes</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">4. Which command removes a file from Git tracking but keeps it in the working directory?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="a" class="mr-2">
+                            <span>a) git delete filename</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="b" class="mr-2">
+                            <span>b) git rm filename</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="c" class="mr-2">
+                            <span>c) git remove filename</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="d" class="mr-2">
+                            <span>d) git untrack filename</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submit-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors mt-6">
+                Check My Answers
+            </button>
+
+            <div id="quiz-results" class="mt-6 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Quiz Results</h3>
+                    <p id="quiz-score" class="text-gray-600"></p>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <button onclick="window.ModuleNavigation.navigateToPreviousModule('m2')" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400 transition-colors">
+                ← Back to Module 1
+            </button>
+            <button onclick="window.ModuleNavigation.navigateToNextModule('m2')" class="bg-secondary text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                Mark Complete & Continue →
+            </button>
+        </div>
+        
+        <!-- Quick Module Navigation -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="m0-foundations.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M0: Foundations
+                </a>
+                <a href="m1-git-basics.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M1: Git Basics
+                </a>
+                <a href="m2-working-with-files.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M2: Files & History
+                </a>
+                <a href="m3-branching-merging.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M3: Branching
+                </a>
+                <a href="m4-remote-collaboration.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M4: Remote & Collaboration
+                </a>
+                <a href="m5-advanced-features.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M5: Advanced Features
+                </a>
+                <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Home
+                </a>
+                <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Glossary
+                </a>
+                <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Mastery Project
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm2';
+            const moduleQuizAnswers = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'b',
+                q4: 'b'
+            };
+
+            // Command button functionality
+            document.querySelectorAll('.command-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    const output = document.getElementById('command-output');
+                    if (output) {
+                        output.textContent = `$ ${command}\n[Command would execute here]`;
+                        output.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Quiz submission
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                let score = 0;
+                const total = Object.keys(moduleQuizAnswers).length;
+                const feedback = [];
+
+                Object.keys(moduleQuizAnswers).forEach(question => {
+                    const selected = document.querySelector(`input[name="${question}"]:checked`);
+                    if (selected && selected.value === moduleQuizAnswers[question]) {
+                        score++;
+                    } else {
+                        feedback.push(`Question ${question.slice(-1)}: Incorrect`);
+                    }
+                });
+
+                const percentage = Math.round((score / total) * 100);
+                document.getElementById('quiz-score').textContent = `You scored ${score}/${total} (${percentage}%)`;
+                
+                const feedbackDiv = document.getElementById('quiz-feedback');
+                feedbackDiv.innerHTML = feedback.length > 0 ? 
+                    `<p class="text-red-600">Review these topics:</p><ul class="list-disc list-inside text-red-600">${feedback.map(f => `<li>${f}</li>`).join('')}</ul>` :
+                    '<p class="text-green-600">Excellent! You understand file operations well.</p>';
+
+                document.getElementById('quiz-results').classList.remove('hidden');
+                
+                // Save quiz score
+                if (window.progressTracker) {
+                    window.progressTracker.saveQuizScore(moduleId, percentage);
+                }
+            });
+
+            // Module completed successfully
+            console.log('Module 2 loaded successfully');
+        });
+    </script>
+</body>
+</html>

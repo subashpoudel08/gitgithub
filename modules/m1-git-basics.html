@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: Git Basics - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <h1 class="text-xl font-semibold text-gray-900">Module 1: Git Basics</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Progress: <span id="module-progress">0%</span></span>
+                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Module Overview -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">What You'll Learn</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Install and configure Git
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Create your first repository
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Add and commit files
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Understand the staging area
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Estimate</h3>
+                    <p class="text-gray-600 mb-4">30-45 minutes</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Prerequisites</h3>
+                    <p class="text-gray-600">Module 0: Foundations</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Installation & Configuration -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Installation & Configuration</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Installing Git</h3>
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">Windows</h4>
+                    <p class="text-gray-600 mb-2">Download from <a href="https://git-scm.com/download/win" class="text-primary hover:underline">git-scm.com</a></p>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">winget install --id Git.Git -e --source winget</code>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">macOS</h4>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">brew install git</code>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-gray-800 mb-2">Linux (Ubuntu/Debian)</h4>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">sudo apt-get install git</code>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Initial Configuration</h3>
+                <p class="text-gray-600 mb-4">Set up your identity for Git commits:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-2">git config --global user.name "Your Name"</code>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-2">git config --global user.email "your.email@example.com"</code>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git config --list</code>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 class="font-semibold text-blue-800 mb-2">🎯 Try It Yourself</h4>
+                <p class="text-blue-700 mb-3">Open your terminal and run these commands to verify your Git installation:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded text-sm transition-colors" data-command="git --version">git --version</button>
+                    <button class="command-btn bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded text-sm transition-colors" data-command="git config --list">git config --list</button>
+                </div>
+                <div id="command-output" class="mt-3 bg-gray-800 text-green-400 p-3 rounded text-sm hidden"></div>
+            </div>
+        </div>
+
+        <!-- Creating Your First Repository -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Creating Your First Repository</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Initialize a Repository</h3>
+                <p class="text-gray-600 mb-4">Create a new Git repository in an existing directory:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-2">mkdir my-first-project</code>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-2">cd my-first-project</code>
+                    <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git init</code>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Understanding the .git Directory</h3>
+                <p class="text-gray-600 mb-4">When you run <code class="bg-gray-100 px-1 rounded">git init</code>, Git creates a hidden <code class="bg-gray-100 px-1 rounded">.git</code> directory that contains:</p>
+                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                    <li><strong>HEAD</strong> - Points to the current branch</li>
+                    <li><strong>objects/</strong> - Stores all your data</li>
+                    <li><strong>refs/</strong> - Stores pointers to commit objects</li>
+                    <li><strong>config</strong> - Repository-specific configuration</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h4 class="font-semibold text-green-800 mb-2">🔧 Hands-On Exercise</h4>
+                <p class="text-green-700 mb-3">Create your first repository and explore its structure:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="mkdir my-first-project && cd my-first-project && git init">Create and initialize repository</button>
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="ls -la">List all files (including .git)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Staging Area -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Understanding the Staging Area</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">The Three States</h3>
+                <div class="grid md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-red-800 mb-2">Working Directory</h4>
+                        <p class="text-red-700 text-sm">Files you're actively editing</p>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-yellow-800 mb-2">Staging Area</h4>
+                        <p class="text-yellow-700 text-sm">Files ready to be committed</p>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-green-800 mb-2">Repository</h4>
+                        <p class="text-green-700 text-sm">Committed snapshots</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Basic Commands</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">git status</h4>
+                        <p class="text-gray-600 mb-2">Check the status of your working directory and staging area</p>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git status</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">git add</h4>
+                        <p class="text-gray-600 mb-2">Stage files for commit</p>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-1">git add filename.txt</code>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git add .</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">git commit</h4>
+                        <p class="text-gray-600 mb-2">Create a commit with staged changes</p>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm mb-1">git commit -m "Initial commit"</code>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git commit -am "Add and commit all tracked files"</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                <h4 class="font-semibold text-purple-800 mb-2">💡 Practice Exercise</h4>
+                <p class="text-purple-700 mb-3">Create a file and practice the basic workflow:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="echo 'Hello, Git!' > hello.txt">Create hello.txt</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git status">Check status</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git add hello.txt">Stage file</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git commit -m 'Add hello.txt'">Commit file</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Quiz -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Quiz</h2>
+            <p class="text-gray-600 mb-6">Test your understanding of Git basics:</p>
+            
+            <div class="space-y-6">
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">1. What command initializes a new Git repository?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="a" class="mr-2">
+                            <span>a) git start</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="b" class="mr-2">
+                            <span>b) git create</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="c" class="mr-2">
+                            <span>c) git init</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="d" class="mr-2">
+                            <span>d) git new</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">2. What does the staging area do?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="a" class="mr-2">
+                            <span>a) Stores committed files</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="b" class="mr-2">
+                            <span>b) Holds files ready to be committed</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="c" class="mr-2">
+                            <span>c) Backs up your files</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="d" class="mr-2">
+                            <span>d) Deletes old commits</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">3. Which command stages all files in the current directory?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="a" class="mr-2">
+                            <span>a) git stage all</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="b" class="mr-2">
+                            <span>b) git add *</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="c" class="mr-2">
+                            <span>c) git add .</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="d" class="mr-2">
+                            <span>d) git stage .</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">4. What is the purpose of git config --global?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="a" class="mr-2">
+                            <span>a) Set repository-specific settings</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="b" class="mr-2">
+                            <span>b) Set system-wide settings</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="c" class="mr-2">
+                            <span>c) Set user-specific settings for all repositories</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="d" class="mr-2">
+                            <span>d) Configure Git for global use</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submit-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors mt-6">
+                Check My Answers
+            </button>
+
+            <div id="quiz-results" class="mt-6 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Quiz Results</h3>
+                    <p id="quiz-score" class="text-gray-600"></p>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <button onclick="window.ModuleNavigation.navigateToPreviousModule('m1')" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400 transition-colors">
+                ← Back to Module 0
+            </button>
+            <button onclick="window.ModuleNavigation.navigateToNextModule('m1')" class="bg-secondary text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                Mark Complete & Continue →
+            </button>
+        </div>
+        
+        <!-- Quick Module Navigation -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="m0-foundations.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M0: Foundations
+                </a>
+                <a href="m1-git-basics.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M1: Git Basics
+                </a>
+                <a href="m2-working-with-files.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M2: Files & History
+                </a>
+                <a href="m3-branching-merging.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M3: Branching
+                </a>
+                <a href="m4-remote-collaboration.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M4: Remote & Collaboration
+                </a>
+                <a href="m5-advanced-features.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M5: Advanced Features
+                </a>
+                <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Home
+                </a>
+                <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Glossary
+                </a>
+                <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Mastery Project
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm1';
+            const moduleQuizAnswers = {
+                q1: 'c',
+                q2: 'b',
+                q3: 'c',
+                q4: 'c'
+            };
+
+            // Command button functionality
+            document.querySelectorAll('.command-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    const output = document.getElementById('command-output');
+                    output.textContent = `$ ${command}\n[Command would execute here]`;
+                    output.classList.remove('hidden');
+                });
+            });
+
+            // Quiz submission
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                let score = 0;
+                const total = Object.keys(moduleQuizAnswers).length;
+                const feedback = [];
+
+                Object.keys(moduleQuizAnswers).forEach(question => {
+                    const selected = document.querySelector(`input[name="${question}"]:checked`);
+                    if (selected && selected.value === moduleQuizAnswers[question]) {
+                        score++;
+                    } else {
+                        feedback.push(`Question ${question.slice(-1)}: Incorrect`);
+                    }
+                });
+
+                const percentage = Math.round((score / total) * 100);
+                document.getElementById('quiz-score').textContent = `You scored ${score}/${total} (${percentage}%)`;
+                
+                const feedbackDiv = document.getElementById('quiz-feedback');
+                feedbackDiv.innerHTML = feedback.length > 0 ? 
+                    `<p class="text-red-600">Review these topics:</p><ul class="list-disc list-inside text-red-600">${feedback.map(f => `<li>${f}</li>`).join('')}</ul>` :
+                    '<p class="text-green-600">Great job! You understand the basics well.</p>';
+
+                document.getElementById('quiz-results').classList.remove('hidden');
+                
+                // Save quiz score
+                if (window.progressTracker) {
+                    window.progressTracker.saveQuizScore(moduleId, percentage);
+                }
+            });
+
+            // Module completed successfully
+            console.log('Module 1 loaded successfully');
+        });
+    </script>
+</body>
+</html>

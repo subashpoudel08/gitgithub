@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M0: Foundations - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745',
+                        accent: '#f6f8fa'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-primary hover:text-primary-dark">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">M0: Foundations</h1>
+                        <p class="text-gray-600">Understanding Version Control & Git Basics</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm text-gray-500">Module Progress</div>
+                    <div class="text-lg font-bold text-primary" id="module-progress">0%</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- TL;DR Section -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-blue-900 mb-3">🚀 TL;DR - Why This Matters</h2>
+            <p class="text-blue-800 mb-4">
+                Version control is the backbone of modern software development. Without it, you're like a writer without a backup - one mistake and hours of work could be lost forever. Git solves this problem and much more.
+            </p>
+            <div class="bg-white bg-opacity-50 rounded p-4">
+                <h3 class="font-semibold text-blue-900 mb-2">In this module, you'll learn:</h3>
+                <ul class="text-blue-800 space-y-1">
+                    <li>• What version control is and why it's essential</li>
+                    <li>• How Git differs from other version control systems</li>
+                    <li>• Why Git is crucial for software development engineers</li>
+                    <li>• Basic command line concepts you'll need</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Content sections will be added here -->
+        <div id="main-content">
+            <!-- What is Version Control -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">📚 What is Version Control?</h2>
+                
+                <div class="prose max-w-none">
+                    <p class="text-gray-700 mb-4">
+                        Imagine you're writing an essay. You finish a draft and save it as "Essay_v1.docx". Then you make some changes and save it as "Essay_v2.docx". 
+                        You make more changes and save it as "Essay_Final.docx". Then your professor asks for changes, so you create "Essay_Final_Revised.docx". 
+                        Sound familiar? This is a primitive form of version control.
+                    </p>
+
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-yellow-800 mb-2">💡 The Problem with Manual Version Control</h3>
+                        <ul class="text-yellow-700 space-y-1">
+                            <li>• You end up with dozens of files with confusing names</li>
+                            <li>• It's hard to remember what changed in each version</li>
+                            <li>• You can't easily go back to a specific version</li>
+                            <li>• Collaborating with others becomes a nightmare</li>
+                            <li>• You might accidentally delete the wrong file</li>
+                        </ul>
+                    </div>
+
+                    <p class="text-gray-700 mb-4">
+                        <strong>Version control systems</strong> solve all these problems by automatically tracking every change you make to your files. 
+                        They create a complete history of your project, allowing you to:
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">✅ What Version Control Gives You</h4>
+                            <ul class="text-green-700 text-sm space-y-1">
+                                <li>• Complete history of all changes</li>
+                                <li>• Ability to revert to any previous version</li>
+                                <li>• See exactly what changed and when</li>
+                                <li>• Work on different features simultaneously</li>
+                                <li>• Collaborate with others safely</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">🎯 Real-World Benefits</h4>
+                            <ul class="text-blue-700 text-sm space-y-1">
+                                <li>• Never lose work again</li>
+                                <li>• Experiment without fear</li>
+                                <li>• Track who made what changes</li>
+                                <li>• Deploy with confidence</li>
+                                <li>• Professional development workflow</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Understanding Git -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">🔧 What is Git?</h2>
+                
+                <div class="mb-6">
+                    <p class="text-gray-700 mb-4">
+                        <strong>Git</strong> is a distributed version control system created by Linus Torvalds (the creator of Linux) in 2005. 
+                        It's designed to handle everything from small to very large projects with speed and efficiency.
+                    </p>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-blue-800 mb-2">🎯 Key Characteristics of Git</h3>
+                        <ul class="text-blue-700 space-y-2">
+                            <li><strong>Distributed:</strong> Every developer has a complete copy of the repository on their local machine</li>
+                            <li><strong>Fast:</strong> Most operations are performed locally, making Git very fast</li>
+                            <li><strong>Secure:</strong> Uses SHA-1 hashing to ensure data integrity</li>
+                            <li><strong>Branching:</strong> Lightweight branching and merging capabilities</li>
+                            <li><strong>Staging Area:</strong> Allows you to prepare commits with precision</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">🔄 How Git Works</h3>
+                    <p class="text-gray-700 mb-4">
+                        Git works by taking snapshots of your files at different points in time. Each snapshot (called a "commit") 
+                        contains a complete picture of your project at that moment, along with metadata about who made the changes and when.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">📁 Working Directory</h4>
+                            <p class="text-sm text-gray-600">Your project folder where you make changes to files</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">📋 Staging Area</h4>
+                            <p class="text-sm text-gray-600">A preparation area where you select which changes to commit</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">💾 Repository</h4>
+                            <p class="text-sm text-gray-600">The Git database that stores all your project history</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Understanding GitHub -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">🌐 What is GitHub?</h2>
+                
+                <div class="mb-6">
+                    <p class="text-gray-700 mb-4">
+                        <strong>GitHub</strong> is a web-based platform that provides hosting for Git repositories. It's like a social network for code, 
+                        where developers can share their work, collaborate on projects, and contribute to open-source software.
+                    </p>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-green-800 mb-2">🚀 What GitHub Provides</h3>
+                        <ul class="text-green-700 space-y-2">
+                            <li><strong>Remote Repository Hosting:</strong> Store your Git repositories in the cloud</li>
+                            <li><strong>Collaboration Tools:</strong> Pull requests, code reviews, and issue tracking</li>
+                            <li><strong>Project Management:</strong> Wikis, project boards, and release management</li>
+                            <li><strong>CI/CD Integration:</strong> Automated testing and deployment pipelines</li>
+                            <li><strong>Community Features:</strong> Forking, starring, and following other projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">🔗 Git vs GitHub</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">Git (Version Control System)</h4>
+                            <ul class="text-blue-700 text-sm space-y-1">
+                                <li>• Local version control tool</li>
+                                <li>• Tracks changes in your files</li>
+                                <li>• Manages project history</li>
+                                <li>• Works offline</li>
+                                <li>• Command-line interface</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-purple-800 mb-2">GitHub (Hosting Platform)</h4>
+                            <ul class="text-purple-700 text-sm space-y-1">
+                                <li>• Web-based hosting service</li>
+                                <li>• Stores Git repositories online</li>
+                                <li>• Enables collaboration</li>
+                                <li>• Provides web interface</li>
+                                <li>• Additional project features</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Git Matters for SDEs -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">💼 Why Git Matters for Software Development Engineers</h2>
+                
+                <div class="mb-6">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-red-800 mb-2">🎯 Industry Standard</h3>
+                        <p class="text-red-700">
+                            Git is the de facto standard for version control in the software industry. 
+                            <strong>Every major tech company uses Git</strong> - Google, Microsoft, Amazon, Facebook, Netflix, and thousands more.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">🏢 Professional Benefits</h3>
+                        <ul class="text-gray-700 space-y-2">
+                            <li>• <strong>Job Requirement:</strong> Most software engineering jobs require Git knowledge</li>
+                            <li>• <strong>Team Collaboration:</strong> Essential for working with other developers</li>
+                            <li>• <strong>Code Review:</strong> Standard practice in professional development</li>
+                            <li>• <strong>Deployment:</strong> Modern deployment pipelines rely on Git</li>
+                            <li>• <strong>Open Source:</strong> Contribute to and learn from open-source projects</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">🎓 Learning Benefits</h3>
+                        <ul class="text-gray-700 space-y-2">
+                            <li>• <strong>Project History:</strong> Track your learning progress over time</li>
+                            <li>• <strong>Experiment Safely:</strong> Try new things without fear of breaking code</li>
+                            <li>• <strong>Portfolio Building:</strong> Showcase your projects on GitHub</li>
+                            <li>• <strong>Best Practices:</strong> Learn industry-standard workflows</li>
+                            <li>• <strong>Problem Solving:</strong> Debug issues by comparing versions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-yellow-800 mb-2">💡 Real-World Scenario</h3>
+                    <p class="text-yellow-700 mb-3">
+                        Imagine you're working on a team project. Without Git:
+                    </p>
+                    <ul class="text-yellow-700 text-sm space-y-1 mb-3">
+                        <li>• You'd have to manually share files via email or USB drives</li>
+                        <li>• Multiple people couldn't work on the same file simultaneously</li>
+                        <li>• You'd lose track of who made what changes</li>
+                        <li>• Reverting to a previous version would be nearly impossible</li>
+                    </ul>
+                    <p class="text-yellow-700">
+                        <strong>With Git:</strong> Everyone can work independently, merge changes automatically, 
+                        track who did what, and easily revert to any previous state.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Command Line Fundamentals -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">💻 Command Line Fundamentals</h2>
+                
+                <div class="mb-6">
+                    <p class="text-gray-700 mb-4">
+                        Git is primarily used through the command line interface (CLI). While there are graphical user interfaces (GUIs) available, 
+                        understanding the command line is essential for mastering Git and is a valuable skill for any software engineer.
+                    </p>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-blue-800 mb-2">🎯 Why Command Line?</h3>
+                        <ul class="text-blue-700 space-y-1">
+                            <li>• <strong>Faster:</strong> Commands are quicker than clicking through menus</li>
+                            <li>• <strong>Scriptable:</strong> You can automate repetitive tasks</li>
+                            <li>• <strong>Universal:</strong> Works the same on all operating systems</li>
+                            <li>• <strong>Powerful:</strong> Access to all Git features and options</li>
+                            <li>• <strong>Professional:</strong> Most development environments use command line</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">🔧 Basic Command Line Concepts</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">📁 Directory Navigation</h4>
+                            <div class="space-y-2 text-sm">
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">pwd</code> - Print working directory</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">ls</code> - List files and directories</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">cd directory</code> - Change directory</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">cd ..</code> - Go up one directory</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">📝 File Operations</h4>
+                            <div class="space-y-2 text-sm">
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">touch filename</code> - Create empty file</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">mkdir dirname</code> - Create directory</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">rm filename</code> - Remove file</div>
+                                <div><code class="bg-gray-200 px-2 py-1 rounded">cat filename</code> - View file contents</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-green-800 mb-2">💡 Pro Tips</h3>
+                    <ul class="text-green-700 text-sm space-y-1">
+                        <li>• Use <code class="bg-green-200 px-1 rounded">Tab</code> for auto-completion of file and directory names</li>
+                        <li>• Use <code class="bg-green-200 px-1 rounded">↑</code> and <code class="bg-green-200 px-1 rounded">↓</code> arrows to navigate command history</li>
+                        <li>• Use <code class="bg-green-200 px-1 rounded">Ctrl+C</code> to cancel a running command</li>
+                        <li>• Use <code class="bg-green-200 px-1 rounded">Ctrl+L</code> to clear the screen</li>
+                        <li>• Use <code class="bg-green-200 px-1 rounded">man command</code> to get help on any command</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">🎯 Interactive Exercise: Understanding Version Control</h2>
+                
+                <div class="mb-6">
+                    <p class="text-gray-700 mb-4">
+                        Let's simulate a real-world scenario to understand why version control is essential. 
+                        Imagine you're working on a project without version control.
+                    </p>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <h3 class="font-semibold text-yellow-800 mb-2">📖 Scenario: The Essay Project</h3>
+                        <p class="text-yellow-700 mb-3">
+                            You're writing an important essay for your final project. Follow along with this scenario:
+                        </p>
+                        <ol class="text-yellow-700 text-sm space-y-1">
+                            <li>1. You start writing and save it as "Essay_v1.docx"</li>
+                            <li>2. You make improvements and save as "Essay_v2.docx"</li>
+                            <li>3. Your professor gives feedback, so you create "Essay_v2_feedback.docx"</li>
+                            <li>4. You make final edits and save as "Essay_Final.docx"</li>
+                            <li>5. You realize you made a mistake and need to go back to version 2</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-red-800 mb-2">❌ Without Version Control</h3>
+                        <ul class="text-red-700 text-sm space-y-1">
+                            <li>• You have 4 different files to manage</li>
+                            <li>• You can't remember what changed in each version</li>
+                            <li>• Going back to version 2 means manually recreating it</li>
+                            <li>• If you lose a file, you lose that work forever</li>
+                            <li>• Sharing with others is confusing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-green-800 mb-2">✅ With Git Version Control</h3>
+                        <ul class="text-green-700 text-sm space-y-1">
+                            <li>• One repository with complete history</li>
+                            <li>• See exactly what changed in each commit</li>
+                            <li>• Instantly revert to any previous version</li>
+                            <li>• Never lose work - everything is backed up</li>
+                            <li>• Easy collaboration and sharing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-2">🎯 Key Takeaway</h3>
+                    <p class="text-blue-700">
+                        Version control transforms chaos into order. Instead of managing multiple files with confusing names, 
+                        you have a single, organized history of your project that you can navigate, explore, and restore at any time.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+            <!-- Module Quiz -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">📝 Module Quiz</h2>
+                <p class="text-gray-600 mb-6">Let's test what you've learned in this module.</p>
+
+                <div id="module-quiz">
+                    <div class="quiz-question mb-6">
+                        <h3 class="font-semibold text-gray-900 mb-3">1. What is the primary benefit of using version control?</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="mq1" value="a" class="mr-3">
+                                <span>A) It makes your code run faster</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mq1" value="b" class="mr-3">
+                                <span>B) It automatically fixes bugs in your code</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mq1" value="c" class="mr-3">
+                                <span>C) It tracks changes and allows you to revert to previous versions</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="mq1" value="d" class="mr-3">
+                                <span>D) It makes your code more secure</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="submit-module-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors">
+                        Submit Quiz
+                    </button>
+                </div>
+
+                <div id="module-quiz-results" class="hidden mt-6 p-4 rounded-lg">
+                    <h3 class="font-semibold mb-2">Quiz Results:</h3>
+                    <div id="module-quiz-feedback"></div>
+                    <div id="module-completion" class="mt-4">
+                        <button id="complete-module" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                            Complete Module
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center">
+                <a href="../index.html" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600 transition-colors">
+                    ← Back to Learning Path
+                </a>
+                <button id="next-module" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Next Module →
+                </button>
+            </div>
+            
+            <!-- Quick Module Navigation -->
+            <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <a href="m0-foundations.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M0: Foundations
+                    </a>
+                    <a href="m1-git-basics.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M1: Git Basics
+                    </a>
+                    <a href="m2-working-with-files.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M2: Files & History
+                    </a>
+                    <a href="m3-branching-merging.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M3: Branching
+                    </a>
+                    <a href="m4-remote-collaboration.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M4: Remote & Collaboration
+                    </a>
+                    <a href="m5-advanced-features.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        M5: Advanced Features
+                    </a>
+                    <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        Home
+                    </a>
+                    <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        Glossary
+                    </a>
+                    <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                        Mastery Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+            <script>
+        // Module-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm0';
+            
+            // Module quiz answers
+            const moduleQuizAnswers = {
+                mq1: 'c'
+            };
+
+            // Module quiz submission
+            document.getElementById('submit-module-quiz').addEventListener('click', function() {
+                const answers = {
+                    mq1: document.querySelector('input[name="mq1"]:checked')?.value
+                };
+
+                let correct = 0;
+                let feedback = '';
+
+                Object.keys(answers).forEach(question => {
+                    if (answers[question] === moduleQuizAnswers[question]) {
+                        correct++;
+                    }
+                });
+
+                const percentage = Math.round((correct / Object.keys(answers).length) * 100);
+                
+                if (percentage >= 80) {
+                    feedback = `<div class="text-green-700 bg-green-50 border border-green-200 rounded p-3">
+                        <p>Excellent! You got ${correct} out of ${Object.keys(answers).length} correct (${percentage}%). 
+                        You've mastered the foundational concepts!</p>
+                    </div>`;
+                    document.getElementById('complete-module').disabled = false;
+                } else {
+                    feedback = `<div class="text-yellow-700 bg-yellow-50 border border-yellow-200 rounded p-3">
+                        <p>You got ${correct} out of ${Object.keys(answers).length} correct (${percentage}%). 
+                        Review the material and try again to complete the module.</p>
+                    </div>`;
+                }
+
+                document.getElementById('module-quiz-feedback').innerHTML = feedback;
+                document.getElementById('module-quiz-results').classList.remove('hidden');
+                document.getElementById('submit-module-quiz').disabled = true;
+            });
+
+            // Complete module
+            document.getElementById('complete-module').addEventListener('click', function() {
+                document.getElementById('next-module').disabled = false;
+                
+                // Show completion message
+                const completionMessage = document.createElement('div');
+                completionMessage.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded shadow-lg z-50';
+                completionMessage.textContent = '✅ Module completed!';
+                document.body.appendChild(completionMessage);
+                
+                setTimeout(() => {
+                    completionMessage.remove();
+                }, 3000);
+            });
+
+            // Next module navigation
+            document.getElementById('next-module').addEventListener('click', function() {
+                window.location.href = 'm1-git-basics.html';
+            });
+        });
+    </script>
+</body>
+</html>

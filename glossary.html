@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Glossary - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745',
+                        accent: '#f6f8fa'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-primary hover:text-primary-dark">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Git Glossary</h1>
+                        <p class="text-gray-600">Quick reference for Git terms and concepts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Search -->
+        <div class="mb-8">
+            <div class="relative">
+                <input type="text" id="search-glossary" placeholder="Search terms..." 
+                       class="w-full px-4 py-3 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                <svg class="absolute left-3 top-3.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Glossary Terms -->
+        <div class="grid gap-6">
+            <!-- A -->
+            <div class="glossary-section" data-letter="a">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">A</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Add</h3>
+                        <p class="text-gray-700 mb-2">The process of staging files for commit. Files must be added to the staging area before they can be committed.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git add filename</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Archive</h3>
+                        <p class="text-gray-700 mb-2">A compressed file containing a snapshot of your repository at a specific point in time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B -->
+            <div class="glossary-section" data-letter="b">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">B</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Branch</h3>
+                        <p class="text-gray-700 mb-2">A separate line of development that allows you to work on features without affecting the main codebase.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git branch feature-name</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Blame</h3>
+                        <p class="text-gray-700 mb-2">A command that shows who made changes to each line of a file and when.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git blame filename</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C -->
+            <div class="glossary-section" data-letter="c">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">C</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Commit</h3>
+                        <p class="text-gray-700 mb-2">A snapshot of your repository at a specific point in time. Each commit has a unique identifier (hash).</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git commit -m "message"</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Clone</h3>
+                        <p class="text-gray-700 mb-2">To create a local copy of a remote repository on your computer.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git clone repository-url</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Conflict</h3>
+                        <p class="text-gray-700 mb-2">When Git cannot automatically merge changes because the same lines have been modified in different ways.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D -->
+            <div class="glossary-section" data-letter="d">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">D</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Diff</h3>
+                        <p class="text-gray-700 mb-2">A comparison between different versions of files, showing what has changed.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git diff</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Directory</h3>
+                        <p class="text-gray-700 mb-2">A folder that contains files and other directories (also called a folder).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- F -->
+            <div class="glossary-section" data-letter="f">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">F</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Fetch</h3>
+                        <p class="text-gray-700 mb-2">To download changes from a remote repository without merging them into your current branch.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git fetch origin</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Fork</h3>
+                        <p class="text-gray-700 mb-2">A copy of someone else's repository that you can modify without affecting the original.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- H -->
+            <div class="glossary-section" data-letter="h">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">H</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Hash</h3>
+                        <p class="text-gray-700 mb-2">A unique identifier for each commit, generated from the commit's content and metadata.</p>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">HEAD</h3>
+                        <p class="text-gray-700 mb-2">A pointer to the current commit in your repository. It usually points to the tip of the current branch.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- I -->
+            <div class="glossary-section" data-letter="i">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">I</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Init</h3>
+                        <p class="text-gray-700 mb-2">To initialize a new Git repository in a directory.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git init</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- L -->
+            <div class="glossary-section" data-letter="l">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">L</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Log</h3>
+                        <p class="text-gray-700 mb-2">A command that shows the history of commits in your repository.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git log</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M -->
+            <div class="glossary-section" data-letter="m">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">M</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Merge</h3>
+                        <p class="text-gray-700 mb-2">To combine changes from different branches into a single branch.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git merge branch-name</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Master/Main</h3>
+                        <p class="text-gray-700 mb-2">The default branch in a Git repository, typically containing the stable version of the code.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P -->
+            <div class="glossary-section" data-letter="p">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">P</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Pull</h3>
+                        <p class="text-gray-700 mb-2">To download and merge changes from a remote repository into your current branch.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git pull origin branch-name</code>
+                        </div>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Push</h3>
+                        <p class="text-gray-700 mb-2">To upload your local commits to a remote repository.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git push origin branch-name</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- R -->
+            <div class="glossary-section" data-letter="r">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">R</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Remote</h3>
+                        <p class="text-gray-700 mb-2">A version of your repository hosted on a server (like GitHub) that you can share with others.</p>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Repository</h3>
+                        <p class="text-gray-700 mb-2">A directory that contains your project files and the entire history of changes.</p>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Revert</h3>
+                        <p class="text-gray-700 mb-2">To undo a commit by creating a new commit that reverses the changes.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git revert commit-hash</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S -->
+            <div class="glossary-section" data-letter="s">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">S</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Stage</h3>
+                        <p class="text-gray-700 mb-2">The area where files are prepared for commit. Files must be staged before they can be committed.</p>
+                    </div>
+
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Status</h3>
+                        <p class="text-gray-700 mb-2">A command that shows the current state of your repository, including which files are staged, modified, or untracked.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git status</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- T -->
+            <div class="glossary-section" data-letter="t">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">T</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Tag</h3>
+                        <p class="text-gray-700 mb-2">A named reference to a specific commit, often used to mark releases or important milestones.</p>
+                        <div class="bg-gray-50 rounded p-2">
+                            <code class="text-sm">git tag v1.0.0</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- U -->
+            <div class="glossary-section" data-letter="u">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">U</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Untracked</h3>
+                        <p class="text-gray-700 mb-2">Files that exist in your working directory but are not being tracked by Git.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- V -->
+            <div class="glossary-section" data-letter="v">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">V</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Version Control</h3>
+                        <p class="text-gray-700 mb-2">A system that tracks changes to files over time, allowing you to recall specific versions later.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- W -->
+            <div class="glossary-section" data-letter="w">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">W</h2>
+                
+                <div class="space-y-4">
+                    <div class="glossary-term bg-white rounded-lg shadow-sm border p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Working Directory</h3>
+                        <p class="text-gray-700 mb-2">The directory where you make changes to your files. It contains the current version of your project.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="hidden text-center py-12">
+            <div class="text-gray-500">
+                <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"></path>
+                </svg>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">No terms found</h3>
+                <p class="text-gray-600">Try searching for a different term or browse the glossary alphabetically.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Search functionality
+        document.getElementById('search-glossary').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const terms = document.querySelectorAll('.glossary-term');
+            const sections = document.querySelectorAll('.glossary-section');
+            let hasResults = false;
+
+            terms.forEach(term => {
+                const title = term.querySelector('h3').textContent.toLowerCase();
+                const description = term.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    term.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    term.style.display = 'none';
+                }
+            });
+
+            // Show/hide sections based on whether they have visible terms
+            sections.forEach(section => {
+                const visibleTerms = section.querySelectorAll('.glossary-term[style="display: block"]');
+                if (visibleTerms.length > 0) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            const noResults = document.getElementById('no-results');
+            if (hasResults) {
+                noResults.classList.add('hidden');
+            } else {
+                noResults.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

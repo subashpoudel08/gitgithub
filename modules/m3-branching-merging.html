@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Branching & Merging - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <h1 class="text-xl font-semibold text-gray-900">Module 3: Branching & Merging</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Progress: <span id="module-progress">0%</span></span>
+                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Module Overview -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">What You'll Learn</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Create and manage branches
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Merge branches safely
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Resolve merge conflicts
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Use branching strategies
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Estimate</h3>
+                    <p class="text-gray-600 mb-4">40-55 minutes</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Prerequisites</h3>
+                    <p class="text-gray-600">Module 2: Working with Files & History</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Understanding Branches -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Understanding Branches</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">What are Branches?</h3>
+                <p class="text-gray-600 mb-4">Branches are lightweight pointers to commits that allow you to work on different features or versions of your code simultaneously.</p>
+                
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Key Concepts</h4>
+                    <ul class="text-blue-700 space-y-1">
+                        <li><strong>Main/Master:</strong> The default branch (usually contains production-ready code)</li>
+                        <li><strong>Feature Branches:</strong> Separate branches for new features or bug fixes</li>
+                        <li><strong>HEAD:</strong> Points to the current branch you're working on</li>
+                        <li><strong>Branch Pointer:</strong> Moves forward as you make commits</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Branch Management Commands</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">View branches</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git branch</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Create a new branch</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git branch feature-name</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Switch to a branch</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git checkout feature-name</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Create and switch in one command</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git checkout -b feature-name</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Delete a branch</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git branch -d feature-name</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h4 class="font-semibold text-green-800 mb-2">🌿 Practice Branching</h4>
+                <p class="text-green-700 mb-3">Try these branch operations:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="git branch">List branches</button>
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout -b feature-login">Create feature branch</button>
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="git branch">Check current branch</button>
+                    <button class="command-btn bg-green-100 hover:bg-green-200 text-green-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout main">Switch back to main</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Merging Branches -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Merging Branches</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Types of Merges</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-blue-800 mb-2">Fast-Forward Merge</h4>
+                        <p class="text-blue-700 text-sm">When the target branch hasn't diverged from the source branch</p>
+                        <code class="bg-blue-100 text-blue-800 p-1 rounded text-xs block mt-2">git merge feature-branch</code>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-purple-800 mb-2">Three-Way Merge</h4>
+                        <p class="text-purple-700 text-sm">When both branches have new commits since they diverged</p>
+                        <code class="bg-purple-100 text-purple-800 p-1 rounded text-xs block mt-2">git merge feature-branch</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Merge Process</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">1. Switch to target branch</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git checkout main</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">2. Merge the feature branch</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git merge feature-branch</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">3. Resolve conflicts (if any)</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm"># Edit conflicted files, then:</code>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git add resolved-file.txt</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">4. Complete the merge</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git commit</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                <h4 class="font-semibold text-purple-800 mb-2">🔄 Practice Merging</h4>
+                <p class="text-purple-700 mb-3">Try this merge workflow:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout -b feature-dashboard">Create dashboard feature</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="echo 'Dashboard component' > dashboard.js">Add feature file</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git add dashboard.js && git commit -m 'Add dashboard component'">Commit feature</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout main">Switch to main</button>
+                    <button class="command-btn bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-1 rounded text-sm transition-colors" data-command="git merge feature-dashboard">Merge feature</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Merge Conflicts -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Resolving Merge Conflicts</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">What Causes Conflicts?</h3>
+                <p class="text-gray-600 mb-4">Conflicts occur when Git can't automatically merge changes because the same lines have been modified in different ways in both branches.</p>
+                
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-red-800 mb-2">Common Conflict Scenarios</h4>
+                    <ul class="text-red-700 space-y-1">
+                        <li>• Same file modified in both branches</li>
+                        <li>• File deleted in one branch, modified in another</li>
+                        <li>• File renamed in one branch, modified in another</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Conflict Resolution Process</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">1. Identify conflicted files</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git status</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">2. Open conflicted files</h4>
+                        <p class="text-gray-600 mb-2">Look for conflict markers:</p>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <code class="text-sm">
+                                &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD<br>
+                                Your changes<br>
+                                =======<br>
+                                Their changes<br>
+                                &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-branch
+                            </code>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">3. Edit the file to resolve conflicts</h4>
+                        <p class="text-gray-600 mb-2">Remove conflict markers and choose which changes to keep</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">4. Stage the resolved file</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git add resolved-file.txt</code>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">5. Complete the merge</h4>
+                        <code class="bg-gray-800 text-green-400 p-2 rounded block text-sm">git commit</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Exercise -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Practice Conflict Resolution</h4>
+                <p class="text-yellow-700 mb-3">Simulate a merge conflict:</p>
+                <div class="space-y-2">
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout -b conflict-branch">Create conflict branch</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="echo 'Feature A' > shared.txt">Modify shared file</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="git add shared.txt && git commit -m 'Add feature A'">Commit on branch</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="git checkout main">Switch to main</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="echo 'Feature B' > shared.txt">Modify same file</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="git add shared.txt && git commit -m 'Add feature B'">Commit on main</button>
+                    <button class="command-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm transition-colors" data-command="git merge conflict-branch">Try to merge (conflict!)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branching Strategies -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Branching Strategies</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Git Flow</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-blue-800 mb-2">Main Branches</h4>
+                        <ul class="text-blue-700 space-y-1 text-sm">
+                            <li><strong>main:</strong> Production-ready code</li>
+                            <li><strong>develop:</strong> Integration branch</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-green-800 mb-2">Supporting Branches</h4>
+                        <ul class="text-green-700 space-y-1 text-sm">
+                            <li><strong>feature/*:</strong> New features</li>
+                            <li><strong>release/*:</strong> Release preparation</li>
+                            <li><strong>hotfix/*:</strong> Production fixes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">GitHub Flow (Simplified)</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">1</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Create a branch</h4>
+                            <p class="text-gray-600 text-sm">From main for each new feature or fix</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">2</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Make commits</h4>
+                            <p class="text-gray-600 text-sm">Add and commit your changes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">3</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Push to GitHub</h4>
+                            <p class="text-gray-600 text-sm">Share your branch with the team</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">4</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Create Pull Request</h4>
+                            <p class="text-gray-600 text-sm">Request review and merge</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">5</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Merge to main</h4>
+                            <p class="text-gray-600 text-sm">After review and approval</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Quiz -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Quiz</h2>
+            <p class="text-gray-600 mb-6">Test your understanding of branching and merging:</p>
+            
+            <div class="space-y-6">
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">1. What command creates and switches to a new branch?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="a" class="mr-2">
+                            <span>a) git branch new-branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="b" class="mr-2">
+                            <span>b) git checkout new-branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="c" class="mr-2">
+                            <span>c) git checkout -b new-branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="d" class="mr-2">
+                            <span>d) git create new-branch</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">2. When does a fast-forward merge occur?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="a" class="mr-2">
+                            <span>a) When there are conflicts</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="b" class="mr-2">
+                            <span>b) When the target branch hasn't diverged</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="c" class="mr-2">
+                            <span>c) When merging to main branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="d" class="mr-2">
+                            <span>d) When using git merge --ff-only</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">3. What do conflict markers look like in a file?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="a" class="mr-2">
+                            <span>a) <<<<<<< HEAD</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="b" class="mr-2">
+                            <span>b) >>>>>>> feature-branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="c" class="mr-2">
+                            <span>c) =======</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="d" class="mr-2">
+                            <span>d) All of the above</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">4. Which branching strategy is simpler and more suitable for continuous deployment?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="a" class="mr-2">
+                            <span>a) Git Flow</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="b" class="mr-2">
+                            <span>b) GitHub Flow</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="c" class="mr-2">
+                            <span>c) Trunk-Based Development</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="d" class="mr-2">
+                            <span>d) Feature Branch Workflow</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submit-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors mt-6">
+                Check My Answers
+            </button>
+
+            <div id="quiz-results" class="mt-6 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Quiz Results</h3>
+                    <p id="quiz-score" class="text-gray-600"></p>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <button onclick="window.ModuleNavigation.navigateToPreviousModule('m3')" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400 transition-colors">
+                ← Back to Module 2
+            </button>
+            <button onclick="window.ModuleNavigation.navigateToNextModule('m3')" class="bg-secondary text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                Mark Complete & Continue →
+            </button>
+        </div>
+        
+        <!-- Quick Module Navigation -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="m0-foundations.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M0: Foundations
+                </a>
+                <a href="m1-git-basics.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M1: Git Basics
+                </a>
+                <a href="m2-working-with-files.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M2: Files & History
+                </a>
+                <a href="m3-branching-merging.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M3: Branching
+                </a>
+                <a href="m4-remote-collaboration.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M4: Remote & Collaboration
+                </a>
+                <a href="m5-advanced-features.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M5: Advanced Features
+                </a>
+                <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Home
+                </a>
+                <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Glossary
+                </a>
+                <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Mastery Project
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm3';
+            const moduleQuizAnswers = {
+                q1: 'c',
+                q2: 'b',
+                q3: 'd',
+                q4: 'b'
+            };
+
+            // Command button functionality
+            document.querySelectorAll('.command-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    const output = document.getElementById('command-output');
+                    if (output) {
+                        output.textContent = `$ ${command}\n[Command would execute here]`;
+                        output.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Quiz submission
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                let score = 0;
+                const total = Object.keys(moduleQuizAnswers).length;
+                const feedback = [];
+
+                Object.keys(moduleQuizAnswers).forEach(question => {
+                    const selected = document.querySelector(`input[name="${question}"]:checked`);
+                    if (selected && selected.value === moduleQuizAnswers[question]) {
+                        score++;
+                    } else {
+                        feedback.push(`Question ${question.slice(-1)}: Incorrect`);
+                    }
+                });
+
+                const percentage = Math.round((score / total) * 100);
+                document.getElementById('quiz-score').textContent = `You scored ${score}/${total} (${percentage}%)`;
+                
+                const feedbackDiv = document.getElementById('quiz-feedback');
+                feedbackDiv.innerHTML = feedback.length > 0 ? 
+                    `<p class="text-red-600">Review these topics:</p><ul class="list-disc list-inside text-red-600">${feedback.map(f => `<li>${f}</li>`).join('')}</ul>` :
+                    '<p class="text-green-600">Excellent! You understand branching and merging well.</p>';
+
+                document.getElementById('quiz-results').classList.remove('hidden');
+                
+                // Save quiz score
+                if (window.progressTracker) {
+                    window.progressTracker.saveQuizScore(moduleId, percentage);
+                }
+            });
+
+            // Update progress display
+            if (window.progressTracker) {
+                window.progressTracker.updateProgressDisplay();
+            }
+        });
+    </script>
+</body>
+</html>

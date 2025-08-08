@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Advanced Git Features - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <h1 class="text-xl font-semibold text-gray-900">Module 5: Advanced Git Features</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Progress: <span id="module-progress">0%</span></span>
+                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Module Overview -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">What You'll Learn</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Use tags and releases
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Create Git aliases
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Work with Git hooks
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Advanced workflows
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Estimate</h3>
+                    <p class="text-gray-600 mb-4">35-50 minutes</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Prerequisites</h3>
+                    <p class="text-gray-600">Module 4: Remote Repositories & Collaboration</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tags and Releases -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Tags and Releases</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating Tags</h3>
+                <p class="text-gray-600 mb-4">Mark important points in your repository history:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git tag v1.0.0</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git tag v1.0.0">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create a lightweight tag</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git tag -a v1.0.0 -m "Version 1.0.0 release"</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git tag -a v1.0.0 -m 'Version 1.0.0 release'">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create an annotated tag with message</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Managing Tags</h3>
+                <p class="text-gray-600 mb-4">List and manage your tags:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git tag</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git tag">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">List all tags</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git push origin v1.0.0</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git push origin v1.0.0">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Push a specific tag to remote</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git push origin --tags</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git push origin --tags">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Push all tags to remote</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">GitHub Releases</h3>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Creating a Release:</h4>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. Create and push a tag to GitHub</li>
+                        <li>2. Go to your repository on GitHub</li>
+                        <li>3. Click "Releases" in the right sidebar</li>
+                        <li>4. Click "Create a new release"</li>
+                        <li>5. Select your tag and add release notes</li>
+                        <li>6. Upload any release assets (binaries, etc.)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Git Aliases -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Git Aliases</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating Aliases</h3>
+                <p class="text-gray-600 mb-4">Create shortcuts for commonly used commands:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git config --global alias.st status</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git config --global alias.st status">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create alias 'st' for 'status'</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git config --global alias.co checkout</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git config --global alias.co checkout">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create alias 'co' for 'checkout'</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git config --global alias.br branch</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git config --global alias.br branch">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create alias 'br' for 'branch'</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Advanced Aliases</h3>
+                <p class="text-gray-600 mb-4">Create more complex aliases with multiple commands:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git config --global alias.lg "log --oneline --graph --all"</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git config --global alias.lg 'log --oneline --graph --all'">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create a pretty log alias</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git config --global alias.unstage "reset HEAD --"</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git config --global alias.unstage 'reset HEAD --'">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create alias to unstage files</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Using Aliases</h3>
+                <p class="text-gray-600 mb-4">Use your new aliases:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git st</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git st">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Use 'st' alias for status</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git lg</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git lg">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Use 'lg' alias for pretty log</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Git Hooks -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Git Hooks</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Understanding Hooks</h3>
+                <p class="text-gray-600 mb-4">Git hooks are scripts that run automatically at certain points in Git's workflow:</p>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-yellow-800 mb-2">Common Hook Types:</h4>
+                    <ul class="text-yellow-700 text-sm space-y-1">
+                        <li>• <strong>pre-commit:</strong> Runs before a commit is created</li>
+                        <li>• <strong>post-commit:</strong> Runs after a commit is created</li>
+                        <li>• <strong>pre-push:</strong> Runs before pushing to remote</li>
+                        <li>• <strong>post-merge:</strong> Runs after a merge is completed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating a Pre-commit Hook</h3>
+                <p class="text-gray-600 mb-4">Create a hook to run tests before committing:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">touch .git/hooks/pre-commit</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="touch .git/hooks/pre-commit">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create the pre-commit hook file</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">chmod +x .git/hooks/pre-commit</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="chmod +x .git/hooks/pre-commit">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Make the hook executable</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Example Pre-commit Hook</h3>
+                <p class="text-gray-600 mb-4">A simple hook to check for TODO comments:</p>
+                <div class="bg-gray-800 text-green-400 p-4 rounded-lg">
+                    <pre class="text-sm">#!/bin/sh
+# Check for TODO comments in staged files
+if git diff --cached --name-only | xargs grep -l "TODO"; then
+    echo "Error: TODO comments found in staged files"
+    echo "Please remove TODO comments before committing"
+    exit 1
+fi
+exit 0</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Workflows -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Advanced Workflows</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Git Flow</h3>
+                <p class="text-gray-600 mb-4">A branching model for managing releases:</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Branch Structure:</h4>
+                    <ul class="text-blue-700 text-sm space-y-1">
+                        <li>• <strong>main:</strong> Production-ready code</li>
+                        <li>• <strong>develop:</strong> Integration branch for features</li>
+                        <li>• <strong>feature/*:</strong> Individual feature branches</li>
+                        <li>• <strong>release/*:</strong> Release preparation branches</li>
+                        <li>• <strong>hotfix/*:</strong> Emergency fixes for production</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">GitHub Flow</h3>
+                <p class="text-gray-600 mb-4">A simpler workflow for continuous deployment:</p>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Workflow Steps:</h4>
+                    <ol class="text-green-700 text-sm space-y-1">
+                        <li>1. Create a branch from main</li>
+                        <li>2. Make changes and commit them</li>
+                        <li>3. Push the branch to GitHub</li>
+                        <li>4. Create a Pull Request</li>
+                        <li>5. Review and discuss changes</li>
+                        <li>6. Merge to main and deploy</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Rebase Workflow</h3>
+                <p class="text-gray-600 mb-4">Keep your commit history clean with rebasing:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git rebase main</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git rebase main">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Rebase your branch onto main</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git rebase -i HEAD~3</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git rebase -i HEAD~3">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Interactive rebase to squash commits</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Cherry-picking</h3>
+                <p class="text-gray-600 mb-4">Apply specific commits to different branches:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git cherry-pick abc1234</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git cherry-pick abc1234">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Apply a specific commit to current branch</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Quiz -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Quiz</h2>
+            <p class="text-gray-600 mb-6">Test your understanding of advanced Git features.</p>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">1. What type of tag includes a message and author information?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="a" class="mr-2">
+                            <span>a) Lightweight tag</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="b" class="mr-2">
+                            <span>b) Annotated tag</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="c" class="mr-2">
+                            <span>c) Release tag</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="d" class="mr-2">
+                            <span>d) Version tag</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">2. What command creates an alias for 'git status'?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="a" class="mr-2">
+                            <span>a) git alias st status</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="b" class="mr-2">
+                            <span>b) git config --global alias.st status</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="c" class="mr-2">
+                            <span>c) git create-alias st status</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="d" class="mr-2">
+                            <span>d) git shortcut st status</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">3. What hook runs before a commit is created?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="a" class="mr-2">
+                            <span>a) post-commit</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="b" class="mr-2">
+                            <span>b) pre-commit</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="c" class="mr-2">
+                            <span>c) commit-hook</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="d" class="mr-2">
+                            <span>d) before-commit</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">4. What command applies a specific commit to the current branch?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="a" class="mr-2">
+                            <span>a) git apply commit</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="b" class="mr-2">
+                            <span>b) git cherry-pick</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="c" class="mr-2">
+                            <span>c) git pick commit</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="d" class="mr-2">
+                            <span>d) git apply-patch</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submit-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors mt-6">
+                Check My Answers
+            </button>
+
+            <div id="quiz-results" class="mt-6 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Quiz Results</h3>
+                    <p id="quiz-score" class="text-gray-600"></p>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <button onclick="window.ModuleNavigation.navigateToPreviousModule('m5')" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400 transition-colors">
+                ← Back to Module 4
+            </button>
+            <button onclick="window.ModuleNavigation.navigateToNextModule('m5')" class="bg-secondary text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                Mark Complete & Continue →
+            </button>
+        </div>
+        
+        <!-- Quick Module Navigation -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="m0-foundations.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M0: Foundations
+                </a>
+                <a href="m1-git-basics.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M1: Git Basics
+                </a>
+                <a href="m2-working-with-files.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M2: Files & History
+                </a>
+                <a href="m3-branching-merging.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M3: Branching
+                </a>
+                <a href="m4-remote-collaboration.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M4: Remote & Collaboration
+                </a>
+                <a href="m5-advanced-features.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M5: Advanced Features
+                </a>
+                <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Home
+                </a>
+                <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Glossary
+                </a>
+                <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Mastery Project
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm5';
+            const moduleQuizAnswers = { q1: 'b', q2: 'b', q3: 'b', q4: 'b' };
+
+            // Command button functionality
+            document.querySelectorAll('.command-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    const output = document.getElementById('command-output');
+                    if (output) {
+                        output.textContent = `$ ${command}\n[Command would execute here]`;
+                        output.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Quiz submission
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                let score = 0;
+                const total = Object.keys(moduleQuizAnswers).length;
+                const feedback = [];
+
+                Object.keys(moduleQuizAnswers).forEach(question => {
+                    const selected = document.querySelector(`input[name="${question}"]:checked`);
+                    if (selected && selected.value === moduleQuizAnswers[question]) {
+                        score++;
+                    } else {
+                        feedback.push(`Question ${question.slice(-1)}: Incorrect`);
+                    }
+                });
+
+                const percentage = Math.round((score / total) * 100);
+                document.getElementById('quiz-score').textContent = `You scored ${score}/${total} (${percentage}%)`;
+                
+                const feedbackDiv = document.getElementById('quiz-feedback');
+                feedbackDiv.innerHTML = feedback.length > 0 ? 
+                    `<p class="text-red-600">Review these topics:</p><ul class="list-disc list-inside text-red-600">${feedback.map(f => `<li>${f}</li>`).join('')}</ul>` :
+                    '<p class="text-green-600">Excellent! You understand advanced Git features well.</p>';
+
+                document.getElementById('quiz-results').classList.remove('hidden');
+                
+                // Save quiz score
+                if (window.progressTracker) {
+                    window.progressTracker.saveQuizScore(moduleId, percentage);
+                }
+            });
+
+            // Update progress display
+            if (window.progressTracker) {
+                window.progressTracker.updateProgressDisplay();
+            }
+        });
+    </script>
+</body>
+</html>

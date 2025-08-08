@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Remote Repositories & Collaboration - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="../index.html" class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <h1 class="text-xl font-semibold text-gray-900">Module 4: Remote Repositories & Collaboration</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Progress: <span id="module-progress">0%</span></span>
+                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Module Overview -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Overview</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">What You'll Learn</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Set up GitHub repositories
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Push and pull changes
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Collaborate with teams
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Use Pull Requests
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Time Estimate</h3>
+                    <p class="text-gray-600 mb-4">45-60 minutes</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Prerequisites</h3>
+                    <p class="text-gray-600">Module 3: Branching & Merging</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Setting Up GitHub -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Setting Up GitHub</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating a GitHub Account</h3>
+                <p class="text-gray-600 mb-4">Get started with GitHub:</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Step 1: Sign Up</h4>
+                    <ul class="text-blue-700 text-sm space-y-1">
+                        <li>• Visit <a href="https://github.com" class="underline" target="_blank">github.com</a></li>
+                        <li>• Click "Sign up" and create your account</li>
+                        <li>• Choose a username (this will be your GitHub handle)</li>
+                        <li>• Verify your email address</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">SSH Key Authentication</h3>
+                <p class="text-gray-600 mb-4">Set up secure authentication with SSH keys:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">ssh-keygen -t ed25519 -C "your_email@example.com"</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="ssh-keygen -t ed25519 -C 'your_email@example.com'">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Generate a new SSH key pair</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">cat ~/.ssh/id_ed25519.pub</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="cat ~/.ssh/id_ed25519.pub">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Display your public key to copy to GitHub</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Adding SSH Key to GitHub</h3>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Steps:</h4>
+                    <ol class="text-green-700 text-sm space-y-1">
+                        <li>1. Copy your public key from the command above</li>
+                        <li>2. Go to GitHub Settings → SSH and GPG keys</li>
+                        <li>3. Click "New SSH key"</li>
+                        <li>4. Paste your public key and save</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Remote Repositories -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Working with Remote Repositories</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating a Remote Repository</h3>
+                <p class="text-gray-600 mb-4">Create a new repository on GitHub:</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">On GitHub:</h4>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. Click the "+" icon in the top right</li>
+                        <li>2. Select "New repository"</li>
+                        <li>3. Choose repository name</li>
+                        <li>4. Select public or private</li>
+                        <li>5. Don't initialize with README (we'll push existing code)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Connecting Local to Remote</h3>
+                <p class="text-gray-600 mb-4">Link your local repository to GitHub:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git remote add origin git@github.com:username/repo-name.git</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git remote add origin git@github.com:username/repo-name.git">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Add GitHub as the origin remote</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git remote -v</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git remote -v">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Verify remote repositories</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Push and Pull -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Push and Pull Operations</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Pushing to GitHub</h3>
+                <p class="text-gray-600 mb-4">Upload your local changes to GitHub:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git push -u origin main</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git push -u origin main">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Push and set upstream for main branch</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git push</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git push">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Push changes to remote (after upstream is set)</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Pulling from GitHub</h3>
+                <p class="text-gray-600 mb-4">Download changes from GitHub:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git pull</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git pull">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Fetch and merge changes from remote</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git fetch</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git fetch">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Download changes without merging</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pull Requests -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Pull Requests</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Creating a Pull Request</h3>
+                <p class="text-gray-600 mb-4">Propose changes to a repository:</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Workflow:</h4>
+                    <ol class="text-blue-700 text-sm space-y-1">
+                        <li>1. Fork the repository (if you don't have write access)</li>
+                        <li>2. Clone your fork locally</li>
+                        <li>3. Create a feature branch</li>
+                        <li>4. Make your changes and commit them</li>
+                        <li>5. Push your branch to your fork</li>
+                        <li>6. Create a Pull Request on GitHub</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Pull Request Best Practices</h3>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Guidelines:</h4>
+                    <ul class="text-green-700 text-sm space-y-1">
+                        <li>• Write clear, descriptive commit messages</li>
+                        <li>• Keep changes focused and small</li>
+                        <li>• Include tests if applicable</li>
+                        <li>• Update documentation</li>
+                        <li>• Respond to review comments promptly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Collaboration -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Team Collaboration</h2>
+            
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Branching Strategy</h3>
+                <p class="text-gray-600 mb-4">Organize your work with branches:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git checkout -b feature/new-feature</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git checkout -b feature/new-feature">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Create and switch to a new feature branch</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Code Review Process</h3>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-yellow-800 mb-2">Review Checklist:</h4>
+                    <ul class="text-yellow-700 text-sm space-y-1">
+                        <li>• Code follows project conventions</li>
+                        <li>• No obvious bugs or issues</li>
+                        <li>• Tests pass and coverage is adequate</li>
+                        <li>• Documentation is updated</li>
+                        <li>• Security considerations addressed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Resolving Conflicts</h3>
+                <p class="text-gray-600 mb-4">Handle merge conflicts when they occur:</p>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git status</code>
+                        <button class="command-btn bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors" data-command="git status">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Check for merge conflicts</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-4 mt-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <code class="text-sm font-mono text-gray-800">git merge --abort</code>
+                        <button class="command-btn bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700 transition-colors" data-command="git merge --abort">Try it</button>
+                    </div>
+                    <p class="text-sm text-gray-600">Cancel a merge if conflicts are too complex</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Quiz -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Module Quiz</h2>
+            <p class="text-gray-600 mb-6">Test your understanding of remote collaboration concepts.</p>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">1. What command adds a remote repository?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="a" class="mr-2">
+                            <span>a) git remote create origin</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="b" class="mr-2">
+                            <span>b) git remote add origin</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="c" class="mr-2">
+                            <span>c) git add remote origin</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q1" value="d" class="mr-2">
+                            <span>d) git connect origin</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">2. What does 'git push -u origin main' do?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="a" class="mr-2">
+                            <span>a) Only pushes the main branch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="b" class="mr-2">
+                            <span>b) Pushes and sets upstream tracking</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="c" class="mr-2">
+                            <span>c) Updates the remote repository</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q2" value="d" class="mr-2">
+                            <span>d) Creates a new branch on remote</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">3. What is the purpose of a Pull Request?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="a" class="mr-2">
+                            <span>a) To download code from GitHub</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="b" class="mr-2">
+                            <span>b) To propose changes for review</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="c" class="mr-2">
+                            <span>c) To backup your local repository</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q3" value="d" class="mr-2">
+                            <span>d) To delete a repository</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3">4. What command fetches changes without merging?</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="a" class="mr-2">
+                            <span>a) git pull</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="b" class="mr-2">
+                            <span>b) git fetch</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="c" class="mr-2">
+                            <span>c) git download</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="q4" value="d" class="mr-2">
+                            <span>d) git sync</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submit-quiz" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors mt-6">
+                Check My Answers
+            </button>
+
+            <div id="quiz-results" class="mt-6 hidden">
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2">Quiz Results</h3>
+                    <p id="quiz-score" class="text-gray-600"></p>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8">
+            <button onclick="window.ModuleNavigation.navigateToPreviousModule('m4')" class="bg-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-400 transition-colors">
+                ← Back to Module 3
+            </button>
+            <button onclick="window.ModuleNavigation.navigateToNextModule('m4')" class="bg-secondary text-white px-6 py-2 rounded hover:bg-green-700 transition-colors">
+                Mark Complete & Continue →
+            </button>
+        </div>
+        
+        <!-- Quick Module Navigation -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Quick Navigation</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <a href="m0-foundations.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M0: Foundations
+                </a>
+                <a href="m1-git-basics.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M1: Git Basics
+                </a>
+                <a href="m2-working-with-files.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M2: Files & History
+                </a>
+                <a href="m3-branching-merging.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M3: Branching
+                </a>
+                <a href="m4-remote-collaboration.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M4: Remote & Collaboration
+                </a>
+                <a href="m5-advanced-features.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    M5: Advanced Features
+                </a>
+                <a href="../index.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Home
+                </a>
+                <a href="../glossary.html" class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Glossary
+                </a>
+                <a href="../mastery-project.html" class="bg-purple-100 hover:bg-purple-200 text-purple-800 px-3 py-2 rounded text-sm font-medium transition-colors text-center">
+                    Mastery Project
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/progress.js"></script>
+    <script src="../js/notebook.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const moduleId = 'm4';
+            const moduleQuizAnswers = { q1: 'b', q2: 'b', q3: 'b', q4: 'b' };
+
+            // Command button functionality
+            document.querySelectorAll('.command-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const command = this.dataset.command;
+                    const output = document.getElementById('command-output');
+                    if (output) {
+                        output.textContent = `$ ${command}\n[Command would execute here]`;
+                        output.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Quiz submission
+            document.getElementById('submit-quiz').addEventListener('click', function() {
+                let score = 0;
+                const total = Object.keys(moduleQuizAnswers).length;
+                const feedback = [];
+
+                Object.keys(moduleQuizAnswers).forEach(question => {
+                    const selected = document.querySelector(`input[name="${question}"]:checked`);
+                    if (selected && selected.value === moduleQuizAnswers[question]) {
+                        score++;
+                    } else {
+                        feedback.push(`Question ${question.slice(-1)}: Incorrect`);
+                    }
+                });
+
+                const percentage = Math.round((score / total) * 100);
+                document.getElementById('quiz-score').textContent = `You scored ${score}/${total} (${percentage}%)`;
+                
+                const feedbackDiv = document.getElementById('quiz-feedback');
+                feedbackDiv.innerHTML = feedback.length > 0 ? 
+                    `<p class="text-red-600">Review these topics:</p><ul class="list-disc list-inside text-red-600">${feedback.map(f => `<li>${f}</li>`).join('')}</ul>` :
+                    '<p class="text-green-600">Excellent! You understand remote collaboration well.</p>';
+
+                document.getElementById('quiz-results').classList.remove('hidden');
+                
+                // Save quiz score
+                if (window.progressTracker) {
+                    window.progressTracker.saveQuizScore(moduleId, percentage);
+                }
+            });
+
+            // Update progress display
+            if (window.progressTracker) {
+                window.progressTracker.updateProgressDisplay();
+            }
+        });
+    </script>
+</body>
+</html>

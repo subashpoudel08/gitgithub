@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Mastery Project - Git & GitHub Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0366d6',
+                        secondary: '#28a745',
+                        accent: '#f6f8fa'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-6">
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-primary hover:text-primary-dark">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Final Mastery Project</h1>
+                        <p class="text-gray-600">Comprehensive Git & GitHub Assessment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Project Overview -->
+        <div class="bg-gradient-to-r from-purple-500 to-blue-600 rounded-lg shadow-lg p-8 text-white mb-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4">🎯 Final Mastery Project</h2>
+                <p class="text-xl mb-6 opacity-90">
+                    Apply everything you've learned in a comprehensive project that simulates real-world development scenarios.
+                </p>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4 mb-6">
+                    <h3 class="font-semibold mb-2">Project Overview:</h3>
+                    <p class="opacity-90">
+                        You will create a complete web application project from scratch, implementing all the Git workflows 
+                        and best practices you've learned throughout this course.
+                    </p>
+                </div>
+                <div class="flex items-center justify-center space-x-6 text-sm opacity-75">
+                    <span>⏱️ Estimated Time: 45 minutes</span>
+                    <span>📋 Prerequisites: All Modules Completed</span>
+                    <span>🎓 Final Assessment</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Requirements -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">📋 Project Requirements</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Project Setup</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>• Create a new GitHub repository for a "Personal Portfolio Website"</li>
+                        <li>• Initialize the repository locally with proper Git configuration</li>
+                        <li>• Set up the remote connection to GitHub</li>
+                        <li>• Create an initial README.md file with project description</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Development Workflow</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>• Create a development branch for new features</li>
+                        <li>• Implement at least 3 different features (HTML structure, CSS styling, JavaScript functionality)</li>
+                        <li>• Make meaningful commits with descriptive messages</li>
+                        <li>• Push changes to GitHub regularly</li>
+                        <li>• Merge development branch back to main</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Advanced Git Operations</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>• Create and manage tags for different versions</li>
+                        <li>• Handle at least one merge conflict scenario</li>
+                        <li>• Use Git to revert changes when needed</li>
+                        <li>• Demonstrate branching strategies (feature branches)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Collaboration Simulation</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li>• Fork your own repository to simulate collaboration</li>
+                        <li>• Make changes in the forked repository</li>
+                        <li>• Create a pull request</li>
+                        <li>• Review and merge the pull request</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step-by-Step Instructions -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">📝 Step-by-Step Instructions</h2>
+            
+            <div class="space-y-6">
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Phase 1: Project Initialization (10 minutes)</h3>
+                    <ol class="text-gray-700 space-y-2 list-decimal list-inside">
+                        <li>Create a new repository on GitHub named "portfolio-website"</li>
+                        <li>Clone the repository to your local machine</li>
+                        <li>Configure your Git user information if not already done</li>
+                        <li>Create a comprehensive README.md file</li>
+                        <li>Make your first commit and push to GitHub</li>
+                    </ol>
+                </div>
+
+                <div class="border-l-4 border-green-500 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Phase 2: Feature Development (20 minutes)</h3>
+                    <ol class="text-gray-700 space-y-2 list-decimal list-inside">
+                        <li>Create a new branch called "feature/initial-structure"</li>
+                        <li>Create an HTML file with basic portfolio structure</li>
+                        <li>Commit your changes with a descriptive message</li>
+                        <li>Create another branch called "feature/styling"</li>
+                        <li>Add CSS styling to your portfolio</li>
+                        <li>Commit and push your styling changes</li>
+                        <li>Create a third branch called "feature/interactivity"</li>
+                        <li>Add JavaScript functionality (navigation, animations, etc.)</li>
+                        <li>Commit and push your JavaScript changes</li>
+                    </ol>
+                </div>
+
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Phase 3: Advanced Operations (10 minutes)</h3>
+                    <ol class="text-gray-700 space-y-2 list-decimal list-inside">
+                        <li>Switch back to main branch</li>
+                        <li>Merge each feature branch one by one</li>
+                        <li>Create a tag for version 1.0.0</li>
+                        <li>Push tags to GitHub</li>
+                        <li>Create a release on GitHub</li>
+                    </ol>
+                </div>
+
+                <div class="border-l-4 border-orange-500 pl-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Phase 4: Collaboration (5 minutes)</h3>
+                    <ol class="text-gray-700 space-y-2 list-decimal list-inside">
+                        <li>Fork your own repository</li>
+                        <li>Make a small improvement in the forked repository</li>
+                        <li>Create a pull request</li>
+                        <li>Review and merge the pull request</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Rubric -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">📊 Assessment Rubric</h2>
+            
+            <div class="space-y-6">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-red-800 mb-2">Beginner (0-60%)</h3>
+                        <ul class="text-red-700 text-sm space-y-1">
+                            <li>• Basic repository setup</li>
+                            <li>• Simple commits</li>
+                            <li>• Limited branching</li>
+                            <li>• No collaboration features</li>
+                        </ul>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-yellow-800 mb-2">Pro (60-85%)</h3>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Proper workflow implementation</li>
+                            <li>• Good commit messages</li>
+                            <li>• Effective branching strategy</li>
+                            <li>• Basic collaboration</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h3 class="text-lg font-semibold text-green-800 mb-2">Expert (85-100%)</h3>
+                        <ul class="text-green-700 text-sm space-y-1">
+                            <li>• Professional workflow</li>
+                            <li>• Excellent commit history</li>
+                            <li>• Advanced Git operations</li>
+                            <li>• Full collaboration cycle</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-3">Detailed Criteria</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Repository Management (25%)</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Proper initialization and configuration</li>
+                                <li>• README.md quality</li>
+                                <li>• Remote repository setup</li>
+                                <li>• File organization</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Commit History (25%)</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Descriptive commit messages</li>
+                                <li>• Logical commit frequency</li>
+                                <li>• Atomic commits</li>
+                                <li>• Clean history</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Branching Strategy (25%)</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Feature branch usage</li>
+                                <li>• Proper merging</li>
+                                <li>• Conflict resolution</li>
+                                <li>• Branch cleanup</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Collaboration (25%)</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Pull request creation</li>
+                                <li>• Code review process</li>
+                                <li>• Tag and release management</li>
+                                <li>• Documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submission Guidelines -->
+        <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">📤 Submission Guidelines</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-blue-900 mb-2">What to Submit</h3>
+                    <ul class="text-blue-800 space-y-1">
+                        <li>• GitHub repository URL</li>
+                        <li>• Screenshots of your commit history</li>
+                        <li>• Screenshots of your branch structure</li>
+                        <li>• Screenshots of your pull request</li>
+                        <li>• Self-assessment based on the rubric</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-green-900 mb-2">Success Criteria</h3>
+                    <ul class="text-green-800 space-y-1">
+                        <li>• Repository is properly structured and documented</li>
+                        <li>• Commit history shows logical progression</li>
+                        <li>• Feature branches are used effectively</li>
+                        <li>• Pull request demonstrates collaboration</li>
+                        <li>• Tags and releases are properly managed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Project Button -->
+        <div class="text-center">
+            <button id="start-project" class="bg-gradient-to-r from-purple-500 to-blue-600 text-white px-8 py-4 rounded-lg text-xl font-semibold hover:from-purple-600 hover:to-blue-700 transition-all duration-300 shadow-lg">
+                🚀 Start Mastery Project
+            </button>
+            <p class="text-gray-600 mt-4">Click to begin your comprehensive Git assessment</p>
+        </div>
+
+        <!-- Progress Tracking -->
+        <div class="mt-8 bg-white rounded-lg shadow-sm border p-6">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">📈 Your Progress</h2>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-blue-600" id="modules-completed">0</div>
+                    <div class="text-sm text-gray-600">Modules Completed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-green-600" id="overall-progress">0%</div>
+                    <div class="text-sm text-gray-600">Overall Progress</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-purple-600" id="time-spent">0</div>
+                    <div class="text-sm text-gray-600">Minutes Spent</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-orange-600" id="project-status">Not Started</div>
+                    <div class="text-sm text-gray-600">Project Status</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/progress.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update progress display
+            function updateProgress() {
+                const completed = window.progressTracker.progress.completed.length;
+                const total = window.progressTracker.modules.length;
+                const percentage = Math.round((completed / total) * 100);
+                const timeSpent = window.progressTracker.getTimeSpent();
+
+                document.getElementById('modules-completed').textContent = completed;
+                document.getElementById('overall-progress').textContent = percentage + '%';
+                document.getElementById('time-spent').textContent = timeSpent;
+
+                // Update project status
+                const projectStatus = document.getElementById('project-status');
+                if (completed >= 6) {
+                    projectStatus.textContent = 'Ready';
+                    projectStatus.className = 'text-2xl font-bold text-green-600';
+                } else {
+                    projectStatus.textContent = 'Complete Modules First';
+                    projectStatus.className = 'text-2xl font-bold text-red-600';
+                }
+            }
+
+            updateProgress();
+
+            // Start project button
+            document.getElementById('start-project').addEventListener('click', function() {
+                const completed = window.progressTracker.progress.completed.length;
+                if (completed >= 6) {
+                    // Show project instructions
+                    alert('🎉 You\'re ready to start the mastery project! Follow the step-by-step instructions above to complete your comprehensive Git assessment.');
+                } else {
+                    alert('⚠️ Please complete all 6 modules before starting the mastery project. You have completed ' + completed + ' out of 6 modules.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
